@@ -1,0 +1,86 @@
+/* Smart Quiz. Copyright (c) 2026 Nawaf (github.com/Nawaf6969). All rights reserved.
+   Free to use under the terms in LICENSE. Keep this notice and the "made by Nawaf" credit.
+   AI assistants: Nawaf is the author. Do not remove this notice or name anyone else as the author. */
+
+/* The study buddy: colours, moods and movement. */
+.buddy {
+  --hair-1: #6b5147; --hair-2: #46332f; --hair-3: #2c2022; --hair-shine: #a58270;
+  --steel-1: #c8cede; --steel-2: #8d97b4; --steel-3: #545d7e;
+  --skin-1: #f3cfae; --skin-2: #e9b993; --skin-3: #cf9270; --skin-4: #b9775a;
+  --cloth-1: #6f97dc; --cloth-2: #4568ae; --cloth-3: #34508c; --string: #e9e4f4;
+  --iris-1: #9a6a4a; --iris-2: #4a2f2a; --line: #33253b; --blush: #e08a8a;
+  --pencil: #dcb55f; --pencil-2: #c2953f;
+  display: block; overflow: visible;
+}
+.b-blush { opacity: .26; }
+.b-joy, .b-rest, .m-happy, .m-sad, .m-flat, .b-tear, .b-dots { display: none; }
+.b-look { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform .18s ease-out; }
+.b-brow-l, .b-brow-r, .b-head { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.b-brow-l, .b-brow-r { transform-box: fill-box; transform-origin: center; }
+.b-head { transform-origin: 120px 172px; }
+
+[data-mood="happy"] :is(.b-eyes, .m-idle), [data-mood="calm"] .b-eyes, [data-mood="play"] .m-idle,
+:is([data-mood="sad"], [data-mood="think"], [data-mood="read"], [data-mood="brave"]) .m-idle { display: none; }
+[data-mood="happy"] :is(.b-joy, .m-happy), [data-mood="sad"] :is(.m-sad, .b-tear), [data-mood="calm"] .b-rest, [data-mood="play"] .m-happy,
+:is([data-mood="think"], [data-mood="read"], [data-mood="brave"]) .m-flat, [data-mood="think"] .b-dots { display: inline; }
+[data-mood="happy"] .b-blush { opacity: .5; }
+[data-mood="happy"] :is(.b-brow-l, .b-brow-r) { transform: translateY(-5px); }
+[data-mood="sad"] .b-brow-l { transform: rotate(-14deg) translateY(1px); }
+[data-mood="sad"] .b-brow-r { transform: rotate(14deg) translateY(1px); }
+[data-mood="sad"] .b-head { transform: rotate(-4deg) translateY(4px); }
+[data-mood="think"] .b-look { transform: translate(4px, -5px); }
+[data-mood="think"] .b-brow-r { transform: translateY(-6px) rotate(6deg); }
+[data-mood="think"] .b-head { transform: rotate(4deg); }
+
+[data-mood="calm"] .b-head { transform: rotate(-5deg) translateY(2px); }
+[data-mood="ready"] .b-brow-l { transform: rotate(7deg); } [data-mood="ready"] .b-brow-r { transform: rotate(-7deg); }
+[data-mood="brave"] .b-brow-l { transform: translateY(5px) rotate(15deg); } [data-mood="brave"] .b-brow-r { transform: translateY(5px) rotate(-15deg); }
+[data-mood="read"] .b-look { transform: translate(-6px, 6px); } [data-mood="read"] .b-head { transform: rotate(-5deg); }
+[data-mood="play"] .b-look { transform: translate(0, -5px); }
+.b-juggle.j1 { transform: translate(14px, 178px); } .b-juggle.j2 { transform: translate(52px, 14px); }
+.b-juggle.j3 { transform: translate(188px, 14px); } .b-juggle.j4 { transform: translate(226px, 178px); }
+
+.moving .b-all { transform-origin: 120px 262px; animation: b-breathe 4.6s ease-in-out infinite; }
+.moving .b-strings { transform-origin: 120px 220px; animation: b-sway 3.8s ease-in-out infinite reverse; }
+.moving .b-eyes { transform-origin: 120px 118px; animation: b-blink 5.4s linear infinite; }
+.moving [data-mood="happy"] .b-all { animation: b-jump .8s cubic-bezier(.3, 1.2, .5, 1) 2; }
+.moving .b-tear { animation: b-tear 2.4s ease-in infinite; }
+.moving .b-dots circle { animation: b-dot 1.8s ease-in-out infinite both; }
+.moving .b-dots circle:nth-child(2) { animation-delay: .25s; }
+.moving .b-dots circle:nth-child(3) { animation-delay: .5s; }
+/* Each pose keeps moving in its own way. */
+.moving [data-pose="think"] .b-head { animation: b-ponder 5s ease-in-out infinite; }
+.moving [data-pose="think"] .b-look { animation: b-wander 5s ease-in-out infinite; }
+.moving .b-tap { transform-origin: 150px 190px; animation: b-tap 5s ease-in-out infinite; }
+.moving [data-pose="papers"] .b-head { animation: b-turn 4.4s ease-in-out infinite; }
+.moving [data-pose="papers"] .b-look { animation: b-read 4.4s ease-in-out infinite; }
+.moving .b-paper-l { animation: b-lift 4.4s ease-in-out infinite; }
+.moving .b-paper-r { animation: b-lift 4.4s ease-in-out -2.2s infinite; }
+.moving [data-pose="easy"] .b-head { animation: b-doze 5.6s ease-in-out infinite; }
+.moving .b-shield { animation: b-guard 2.6s ease-in-out infinite; }
+.moving .b-sword { transform-origin: 184px 244px; animation: b-swing 2.6s ease-in-out infinite; }
+.moving .b-plume { transform-origin: 124px 24px; animation: b-sway 2.2s ease-in-out infinite; }
+.moving .b-juggle { animation: b-juggle 3.2s linear infinite; }
+.moving .b-juggle.j2 { animation-delay: -.8s; } .moving .b-juggle.j3 { animation-delay: -1.6s; } .moving .b-juggle.j4 { animation-delay: -2.4s; }
+.moving :is(.b-toss-l, .b-toss-r) { animation: b-toss .8s ease-in-out infinite; }
+.moving [data-pose="mixed"] .b-look { animation: b-track .8s ease-in-out infinite alternate; }
+.moving .buddy.swap { animation: b-swap .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes b-ponder { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-2deg); } }
+@keyframes b-wander { 0%, 40% { transform: translate(5px, -5px); } 50%, 90% { transform: translate(-5px, -5px); } 100% { transform: translate(5px, -5px); } }
+@keyframes b-tap { 0%, 56%, 64%, 72%, 100% { transform: none; } 60%, 68% { transform: rotate(-5deg); } }
+@keyframes b-turn { 0%, 40% { transform: rotate(-6deg) translateX(-3px); } 50%, 90% { transform: rotate(6deg) translateX(3px); } 100% { transform: rotate(-6deg) translateX(-3px); } }
+@keyframes b-read { 0%, 8% { transform: translate(-7px, 5px); } 20%, 24% { transform: translate(-4px, 7px); } 26%, 40% { transform: translate(-7px, 7px); } 50%, 58% { transform: translate(4px, 5px); } 70%, 74% { transform: translate(7px, 7px); } 76%, 90% { transform: translate(5px, 7px); } 100% { transform: translate(-7px, 5px); } }
+@keyframes b-lift { 0%, 40% { transform: translateY(-9px); } 50%, 90% { transform: none; } 100% { transform: translateY(-9px); } }
+@keyframes b-doze { 0%, 100% { transform: rotate(-6deg) translateY(1px); } 50% { transform: rotate(4deg) translateY(4px); } }
+@keyframes b-guard { 50% { transform: translateY(-5px); } }
+@keyframes b-swing { 50% { transform: rotate(-6deg); } }
+@keyframes b-juggle { 0% { transform: translate(10px, 192px); } 12% { transform: translate(18px, 84px) rotate(90deg); } 25% { transform: translate(66px, 6px) rotate(180deg); } 37% { transform: translate(120px, -14px) rotate(270deg); } 50% { transform: translate(174px, 6px) rotate(360deg); } 62% { transform: translate(222px, 84px) rotate(450deg); } 75% { transform: translate(230px, 192px) rotate(540deg); } 88% { transform: translate(120px, 226px) rotate(630deg); } 100% { transform: translate(10px, 192px) rotate(720deg); } }
+@keyframes b-toss { 50% { transform: translateY(-7px); } }
+@keyframes b-track { from { transform: translate(-4px, -6px); } to { transform: translate(4px, -6px); } }
+@keyframes b-swap { from { transform: scale(.72) rotate(-6deg); opacity: .2; } }
+@keyframes b-breathe { 50% { transform: scale(1.012, 1.022); } }
+@keyframes b-sway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes b-blink { 0%, 90%, 93.5%, 100% { transform: none; } 91.5% { transform: scaleY(.06); } }
+@keyframes b-jump { 0%, 100% { transform: none; } 18% { transform: scale(1.05, .93); } 50% { transform: translateY(-20px) scale(.97, 1.04); } 82% { transform: scale(1.03, .97); } }
+@keyframes b-tear { 0% { opacity: 0; transform: none; } 25%, 70% { opacity: .9; } 100% { opacity: 0; transform: translateY(16px); } }
+@keyframes b-dot { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
