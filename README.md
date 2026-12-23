@@ -16,18 +16,36 @@ Turn lecture files into AI-written exams, practice and flashcards. Arabic and En
 
 ## التشغيل | Run
 
+### ويندوز | Windows
+
+1. [نزّل التطبيق](https://github.com/Nawaf6969/smart-quiz/archive/refs/heads/main.zip).
+2. كلك يمين على الملف، ثم **استخراج الكل**.
+3. افتح المجلد واضغط مرتين على **Install.bat**.
+
+ينزّل كل المطلوب لحاله، يحط أيقونة «كويز ذكي» على سطح المكتب، ويفتح التطبيق. ما تحتاج تثبّت بايثون. بعدها افتحه من
+الأيقونة، ويقفل لحاله بعد عشر دقائق من تسكير الصفحة.
+
+إذا طلعت لك شاشة زرقا من ويندوز: **مزيد من المعلومات** ثم **تشغيل على أي حال**. تطلع لأي برنامج ما له شهادة مدفوعة.
+
+*[Download](https://github.com/Nawaf6969/smart-quiz/archive/refs/heads/main.zip), right-click the file and choose
+**Extract All**, then double-click **Install.bat**. It downloads what it needs, puts an icon on the desktop and opens
+the app. You do not need Python. If Windows shows a blue warning, choose **More info**, then **Run anyway**: it appears
+for programs without a paid certificate.*
+
+للتحديث: نزّل النسخة الجديدة وافتح Install.bat مرة ثانية، واختباراتك تبقى. للحذف: احذف الأيقونة والمجلد
+`%LOCALAPPDATA%\SmartQuiz`. *To update, download again and open Install.bat; your quizzes stay. To remove the app, delete
+the icon and that folder.*
+
+### ماك ولينكس | macOS and Linux
+
+يحتاج بايثون 3.10 أو أحدث. *Needs Python 3.10 or newer.*
+
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-يفتح الموقع لحاله على http://localhost:8600. يحتاج بايثون 3.10 أو أحدث. جرّب الاختبار الجاهز بدون أي مفتاح.
-
-**على ويندوز بدون أوامر:** اضغط مرتين على `start.pyw`. ينزّل اللي ناقصه أول مرة، يفتح الصفحة، ويقفل لحاله بعد عشر
-دقائق من تسكيرها. تقدر تسوي له اختصار وتعطيه أيقونة `smart-quiz.ico`.
-
-*On Windows, double-click `start.pyw` instead: no command window, and it stops by itself ten minutes after you close
-the page. `smart-quiz.ico` is there for a shortcut.*
+يفتح على http://localhost:8600. جرّب الاختبار الجاهز بدون أي مفتاح. *Opens by itself. The ready-made quiz needs no key.*
 
 Generating questions needs an [Anthropic API key](https://console.anthropic.com). Type it on the last step or set
 `ANTHROPIC_API_KEY`. The key stays in the browser tab and is never written to disk. Without a key, choose
@@ -68,6 +86,7 @@ The tests talk to a local stand-in for the API, so they need no key and cost not
 | `smart_quiz/ai.py` | Prompts and Claude API calls |
 | `smart_quiz/server.py` | The JSON API and the site's files |
 | `smart_quiz/i18n.py` | Interface text in both languages |
+| `Install.bat`, `windows/install.ps1` | The Windows installer |
 | `web/js/` | Screens: `home`, `wizard`, `quiz`, `result`, `saved` |
 | `web/js/parts.js` | Blanks to fill and pairs to match |
 | `web/js/buddy.js`, `backdrop.js`, `sound.js` | The character, the living background, the sounds |

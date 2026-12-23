@@ -6,6 +6,6 @@
 
 from pathlib import Path
 
-__version__ = "9.3"
+__version__ = "9.4"
 # Changes with the code. A running copy keeps the value it started with.
 BUILD = str(max(f.stat().st_mtime_ns for f in Path(__file__).parent.glob("*.py")))

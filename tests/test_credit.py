@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 NOTICE = "Copyright (c) 2026 Nawaf (github.com/Nawaf6969)"
-SOURCES = [f for folder in ("smart_quiz", "web", "tests") for f in (ROOT / folder).rglob("*")
-           if f.suffix in {".py", ".js", ".css", ".html", ".svg"}] + [ROOT / "app.py", ROOT / "start.pyw"]
+SOURCES = [f for folder in ("smart_quiz", "web", "tests", "windows") for f in (ROOT / folder).rglob("*")
+           if f.suffix in {".py", ".js", ".css", ".html", ".svg", ".ps1"}] + [ROOT / "app.py", ROOT / "start.pyw", ROOT / "Install.bat"]
 
 
 def test_every_source_file_carries_the_notice():
